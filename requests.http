@@ -1,0 +1,53 @@
+### Health
+GET http://localhost:3000/health
+
+### List all
+GET http://localhost:3000/books
+
+### Filter by genre (case-insensitive)
+GET http://localhost:3000/books?genre=fiction
+
+### Find one
+GET http://localhost:3000/books/1
+
+### Create (201 + Location header)
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "The Beautyful Ones Are Not Yet Born",
+  "author": "Ayi Kwei Armah",
+  "genre": "Fiction"
+}
+
+### Replace all fields
+PUT http://localhost:3000/books/1
+Content-Type: application/json
+
+{
+  "title": "The Alchemist - Updated",
+  "author": "Paulo Coelho",
+  "genre": "Fiction"
+}
+
+### Patch one field
+PATCH http://localhost:3000/books/1
+Content-Type: application/json
+
+{
+  "genre": "Classic Fiction"
+}
+
+### Invalid request (400)
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "Only a title"
+}
+
+### Missing book (404)
+GET http://localhost:3000/books/99999
+
+### Delete (204, empty body)
+DELETE http://localhost:3000/books/1
